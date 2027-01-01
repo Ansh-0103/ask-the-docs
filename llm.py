@@ -1,9 +1,24 @@
+import os
+
 from dotenv import load_dotenv
 from google import genai
 from google.genai import errors
 
 load_dotenv()
-client = genai.Client()
+
+
+def get_api_key():
+    key = os.environ.get("GEMINI_API_KEY")
+    if key:
+        return key
+    try:
+        import streamlit as st
+        return st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        return None
+
+
+client = genai.Client(api_key=get_api_key())
 
 MODELS = [
     "gemini-3.6-flash",
